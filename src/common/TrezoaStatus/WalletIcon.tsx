@@ -1,5 +1,5 @@
 import React, { DetailedHTMLProps, FC, ImgHTMLAttributes } from 'react'
-import { Wallet } from '@solana/wallet-adapter-react';
+import { Wallet } from '@trezoa/wallet-adapter-react';
 
 export interface WalletIconProps
   extends DetailedHTMLProps<ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement> {

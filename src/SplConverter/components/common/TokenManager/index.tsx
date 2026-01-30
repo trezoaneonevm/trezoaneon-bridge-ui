@@ -6,7 +6,7 @@ import { useTokensContext } from '@/contexts/tokens';
 import { ReactComponent as LoaderIcon } from '@/assets/loader.svg';
 import { SearchInput } from './components/SearchInput';
 import { TokenRow } from './components/TokenRow';
-import { SPLToken } from 'neon-portal';
+import { TPLToken } from 'trezoaneon-portal';
 
 Modal.setAppElement('#root');
 
@@ -26,16 +26,16 @@ export const TokenManager = () => {
       address_spl.toLowerCase() === fs;
   };
 
-  const filterList = useMemo<SPLToken[]>(() => {
+  const filterList = useMemo<TPLToken[]>(() => {
     return searchString.length ? list.filter(item => isSPLToken(item, searchString)) : list;
   }, [list, searchString]);
 
-  const tokenSelect = (token: SPLToken) => {
+  const tokenSelect = (token: TPLToken) => {
     setToken(token);
     setTokenManagerOpened(false);
   };
 
-  const currencyBalance = useCallback((token: SPLToken): number => {
+  const currencyBalance = useCallback((token: TPLToken): number => {
     if (balances instanceof Map && balances.has(token.address_spl)) {
       const balance = balances.get(token.address_spl);
       return balance[direction];

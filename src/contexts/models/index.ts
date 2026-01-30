@@ -1,6 +1,6 @@
 export const enum Direction {
-  neon = 'neon',
-  solana = 'solana'
+  trezoaneon = 'trezoaneon',
+  trezoa = 'trezoa'
 }
 
 export const enum StepType {
@@ -10,7 +10,7 @@ export const enum StepType {
 }
 
 export interface Curriencies {
-  [Direction.neon]: number;
-  [Direction.solana]: number;
+  [Direction.trezoaneon]: number;
+  [Direction.trezoa]: number;
   loading?: boolean;
 }

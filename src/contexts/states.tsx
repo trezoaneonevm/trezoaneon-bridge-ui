@@ -3,9 +3,9 @@ import {
   ERC20_GAS_DECIMALS,
   NEON_TOKEN_DECIMALS,
   NEON_TOKEN_MINT_DECIMALS,
-  SPLToken
-} from 'neon-portal';
-import { useWallet } from '@solana/wallet-adapter-react';
+  TPLToken
+} from 'trezoaneon-portal';
+import { useWallet } from '@trezoa/wallet-adapter-react';
 import { useWeb3React } from '@web3-react/core';
 import { useTransferring } from '@/SplConverter/hooks/transfering';
 import { Direction } from '@/contexts/models';
@@ -27,7 +27,7 @@ export const StateContext = createContext({
   token: undefined,
   amount: 0,
   depositFee: 0,
-  direction: Direction.neon,
+  direction: Direction.trezoaneon,
   theme: 'light',
   toggleTheme: () => {
   },
@@ -51,13 +51,13 @@ export function StateProvider({ children = undefined }) {
   const [solanaTransferSign, setSolanaTransferSign] = useState('');
   const [neonTransferSign, setNeonTransferSign] = useState('');
   const [error, setError] = useState(null);
-  const [token, setToken] = useState<SPLToken>(null);
+  const [token, setToken] = useState<TPLToken>(null);
   const [steps, setSteps] = useState(JSON.parse(rowSteps));
-  const [direction, setDirection] = useState<Direction>(Direction.neon);
+  const [direction, setDirection] = useState<Direction>(Direction.trezoaneon);
   const [theme, setTheme] = useTheme();
   const rejected = useRef(false);
   const { getEthereumTransactionParams } = useTransferring();
-  const toggleDirection = () => setDirection(direction === Direction.neon ? Direction.solana : Direction.neon);
+  const toggleDirection = () => setDirection(direction === Direction.trezoaneon ? Direction.trezoa : Direction.trezoaneon);
   const resetSteps = () => setSteps(JSON.parse(rowSteps));
 
   const maxBalance = useMemo(() => {

@@ -1,4 +1,4 @@
-# Neon Pass
+# Trezoaneon Pass
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app) and [Tailwind CSS](https://tailwindcss.com).
 

@@ -17,13 +17,13 @@ export const TransferInfo = ({ className = '' }) => {
     <div className='flex w-full justify-between mb-2'>
       <div>Network Fee</div>
       <div className='text-gray-500 text-right'>
-        {direction === Direction.neon ? `${depositFee} SOL` : `${withdrawFee} NEON`}
+        {direction === Direction.trezoaneon ? `${depositFee} TRZ` : `${withdrawFee} TREZOANEON`}
       </div>
     </div>
-    {direction === Direction.neon && depositFee > solBalance ? (
+    {direction === Direction.trezoaneon && depositFee > solBalance ? (
       <div className='text-red-600 my-4'>
-        You haven't got enough SOL tokens for paying transaction fee.
-        <br /> Please refill your SOL balance
+        You haven't got enough TRZ tokens for paying transaction fee.
+        <br /> Please refill your TRZ balance
       </div>
     ) : null}
   </div>;

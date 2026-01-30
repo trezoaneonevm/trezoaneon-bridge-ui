@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { PhantomWalletAdapter } from '@solana/wallet-adapter-wallets';
+import { PhantomWalletAdapter } from '@trezoa/wallet-adapter-wallets';
 
 const useSolanaWallet = () => {
   const wallets = useMemo(() => [new PhantomWalletAdapter()], []);

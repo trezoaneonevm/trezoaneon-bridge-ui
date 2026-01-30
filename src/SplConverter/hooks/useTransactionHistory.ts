@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useWallet } from '@solana/wallet-adapter-react';
+import { useWallet } from '@trezoa/wallet-adapter-react';
 import { useWeb3React } from '@web3-react/core';
 
 const useTransactionHistory = () => {

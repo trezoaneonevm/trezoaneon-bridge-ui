@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { getAssociatedTokenAddress } from '@solana/spl-token';
-import { useWallet } from '@solana/wallet-adapter-react';
-import { PublicKey } from '@solana/web3.js';
+import { getAssociatedTokenAddress } from '@trezoa/tpl-token';
+import { useWallet } from '@trezoa/wallet-adapter-react';
+import { PublicKey } from '@trezoa/web3.js';
 import { useWeb3React } from '@web3-react/core';
-import { erc20Abi, proxyApi, SPLToken } from 'neon-portal';
+import { erc20Abi, proxyApi, TPLToken } from 'trezoaneon-portal';
 import { CHAIN_IDS } from '@/connectors';
 import { useNetworkType } from '@/SplConverter/hooks';
 import { splTokensList } from '@/contexts/data';
@@ -88,7 +88,7 @@ export function TokensProvider({ children = undefined }) {
     return 0;
   };
 
-  const getEthBalance = async (token: SPLToken) => {
+  const getEthBalance = async (token: TPLToken) => {
     if (token.address_spl === proxy.NEON_TOKEN_MINT) {
       const balance = await library.eth.getBalance(account);
       return +(balance / Math.pow(10, token.decimals)).toFixed(4);
@@ -101,13 +101,13 @@ export function TokensProvider({ children = undefined }) {
 
   const requestListBalances = async () => {
     for (const item of list) {
-      let currencies = { [Direction.neon]: undefined, [Direction.solana]: undefined };
+      let currencies = { [Direction.trezoaneon]: undefined, [Direction.trezoa]: undefined };
       try {
         if (publicKey) {
-          currencies[Direction.neon] = await getSplBalance(item);
+          currencies[Direction.trezoaneon] = await getSplBalance(item);
         }
         if (account) {
-          currencies[Direction.solana] = await getEthBalance(item);
+          currencies[Direction.trezoa] = await getEthBalance(item);
         }
         setTimeout(() => addBalance(item.symbol, currencies));
       } catch (e) {
@@ -143,7 +143,7 @@ export function TokensProvider({ children = undefined }) {
         resp.json().then((data) => mergeTokenList(data.tokens)).catch((err) => setError(err.message));
       }
     }).catch((err) => {
-      setError(`Failed to fetch neon transfer token list: ${err.message}`);
+      setError(`Failed to fetch trezoaneon transfer token list: ${err.message}`);
     }).finally(() => setPending(false));
   };
 

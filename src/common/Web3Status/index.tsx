@@ -40,7 +40,7 @@ const Web3Status = ({ className = '' }) => {
           <div className='text-md mb-3'>{'Wrong Network'}</div>
           <div className='flex flex-col text-sm text-gray-600'>
             {`Choose ${
-              process.env.REACT_APP_NETWORK || 'Neon'
+              process.env.REACT_APP_NETWORK || 'Trezoaneon'
             } network in your metamask wallet to continue transaction`}
           </div>
         </div> : 'Error'}

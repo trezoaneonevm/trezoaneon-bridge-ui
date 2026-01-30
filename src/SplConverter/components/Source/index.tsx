@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useWallet } from '@solana/wallet-adapter-react';
+import { useWallet } from '@trezoa/wallet-adapter-react';
 import { useWeb3React } from '@web3-react/core';
 import Button from '@/common/Button';
 import { WalletModalProvider, WalletMultiButton } from '@/common/SolanaStatus';
@@ -16,15 +16,15 @@ export const Source = ({ className = '' }) => {
   const { active } = useWeb3React();
 
   const isNeon = useMemo(() => {
-    return direction === Direction.neon;
+    return direction === Direction.trezoaneon;
   }, [direction]);
 
   const isSolana = useMemo(() => {
-    return direction === Direction.solana;
+    return direction === Direction.trezoa;
   }, [direction]);
 
   const enabled = useMemo(
-    () => (isNeon && connected) || (direction === 'solana' && active),
+    () => (isNeon && connected) || (direction === 'trezoa' && active),
     [active, connected, direction]
   );
 
@@ -34,7 +34,7 @@ export const Source = ({ className = '' }) => {
         <div className='sm:w-1/3 xs:w-full flex flex-col'>
           <SourceCard
             prefix='From'
-            direction={isNeon ? Direction.solana : isSolana ? Direction.neon : Direction.solana} />
+            direction={isNeon ? Direction.trezoa : isSolana ? Direction.trezoaneon : Direction.trezoa} />
         </div>
         <Button iconed gray onClick={toggleDirection}>
           <ReverseIcon />

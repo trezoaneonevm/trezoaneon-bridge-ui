@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NeonProgramStatus, NeonProxyRpcApi } from 'neon-portal';
+import { NeonProgramStatus, NeonProxyRpcApi } from 'trezoaneon-portal';
 
 export const proxyStatus = 'proxyStatus';
 

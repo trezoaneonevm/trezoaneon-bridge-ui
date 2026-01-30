@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useWallet } from '@solana/wallet-adapter-react';
+import { useWallet } from '@trezoa/wallet-adapter-react';
 import { useWeb3React } from '@web3-react/core';
-import { SPLToken } from 'neon-portal';
+import { TPLToken } from 'trezoaneon-portal';
 import { useStatesContext } from '@/contexts/states';
 import { useTokensContext } from '@/contexts/tokens';
 import { ReactComponent as LoaderIcon } from '@/assets/loader.svg';
@@ -10,7 +10,7 @@ import { ReactComponent as PhantomIcon } from '@/assets/phantom.svg';
 import { Direction } from '@/contexts/models';
 import { TokenSymbol } from './TokenSymbol';
 
-export const TokenRow = (data: { token: SPLToken, balance: number, onClick: (e: any) => void }) => {
+export const TokenRow = (data: { token: TPLToken, balance: number, onClick: (e: any) => void }) => {
   const {
     token = {
       logoURI: '',
@@ -28,9 +28,9 @@ export const TokenRow = (data: { token: SPLToken, balance: number, onClick: (e: 
   const { tokenErrors, balances } = useTokensContext();
   const balance = useMemo(() => balances[token.symbol], [token, balances]);
   const isDisabled = useMemo(() =>
-      balance && ((direction === Direction.neon && !balance[Direction.neon]) || (direction === Direction.solana && !balance[Direction.solana])),
+      balance && ((direction === Direction.trezoaneon && !balance[Direction.trezoaneon]) || (direction === Direction.trezoa && !balance[Direction.trezoa])),
     [direction, balance]);
-  const CoinIcon = useMemo(() => direction === Direction.solana ? MetamaskIcon : PhantomIcon, [direction]);
+  const CoinIcon = useMemo(() => direction === Direction.trezoa ? MetamaskIcon : PhantomIcon, [direction]);
 
   const currencyBalance = useMemo(() => {
     if (balance) {
@@ -41,7 +41,7 @@ export const TokenRow = (data: { token: SPLToken, balance: number, onClick: (e: 
   const tokenError = useMemo(() => tokenErrors[token.symbol], [tokenErrors, token]);
 
   const renderCurrencyBalance = useMemo(() => {
-    if (tokenError && ((direction === 'neon' && tokenError.type === 'sol') || (direction === 'solana' && tokenError.type === 'eth'))) {
+    if (tokenError && ((direction === 'trezoaneon' && tokenError.type === 'trz') || (direction === 'trezoa' && tokenError.type === 'eth'))) {
       return <div className={'py-1 text-red-400 text-xs'}>{tokenError.message}</div>;
     }
     if (currencyBalance === undefined) {
@@ -54,7 +54,7 @@ export const TokenRow = (data: { token: SPLToken, balance: number, onClick: (e: 
         <CoinIcon />
       </div>;
     }
-    if ((direction === Direction.neon && publicKey) || (direction === Direction.solana && account)) {
+    if ((direction === Direction.trezoaneon && publicKey) || (direction === Direction.trezoa && account)) {
       return <div className='py-1 flex items-center'>
         <span className='mr-2'>{JSON.stringify(currencyBalance)}</span>
         <CoinIcon />

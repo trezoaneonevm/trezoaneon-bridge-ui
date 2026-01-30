@@ -1,14 +1,14 @@
 // import { useWeb3React } from '@web3-react/core';
-import NeonIcon from '@/assets/neon.png'
-import SolanaIcon from '@/assets/solana.png'
+import NeonIcon from '@/assets/trezoaneon.png'
+import SolanaIcon from '@/assets/trezoa.png'
 
-const SourceCard = ({ direction = 'solana', prefix }: any) => {
+const SourceCard = ({ direction = 'trezoa', prefix }: any) => {
   // const { active } = useWeb3React()
   // const { network } = useNetworkType()
   return (
     <>
       <div className='flex flex-col items-center mb-6'>
-        {direction === 'solana' ? (
+        {direction === 'trezoa' ? (
           <>
             <img
               src={SolanaIcon}
@@ -19,7 +19,7 @@ const SourceCard = ({ direction = 'solana', prefix }: any) => {
               alt=''
             />
             <span className='text-sm mt-3 text-gray-500'>{prefix}</span>
-            <span className='mt-4 text-xl'>Solana</span>
+            <span className='mt-4 text-xl'>Trezoa</span>
           </>
         ) : (
           <>
@@ -34,7 +34,7 @@ const SourceCard = ({ direction = 'solana', prefix }: any) => {
               alt=''
             />
             <span className='text-sm mt-3 text-gray-500'>{prefix}</span>
-            <span className='mt-4 text-xl'>Neon</span>
+            <span className='mt-4 text-xl'>Trezoaneon</span>
           </>
         )}
       </div>

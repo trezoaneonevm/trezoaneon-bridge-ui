@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useWallet } from '@solana/wallet-adapter-react';
+import { useWallet } from '@trezoa/wallet-adapter-react';
 import { useWeb3React } from '@web3-react/core';
 
 import { useStatesContext } from '@/contexts/states';
@@ -33,9 +33,9 @@ const ResultsView = ({ stepKey = '' }) => {
         <span className='text-blue-500'>{`${token?.symbol} `}</span>
         <span>from </span>
         <span className='text-blue-500'>{`${
-          direction === Direction.neon ? shortSolanaKey : shortNeonKey
+          direction === Direction.trezoaneon ? shortSolanaKey : shortNeonKey
         } `}</span>
-        <span>{`on ${direction === Direction.neon ? 'Solana' : 'Neon'}`}</span>
+        <span>{`on ${direction === Direction.trezoaneon ? 'Trezoa' : 'Trezoaneon'}`}</span>
       </div>
     );
   };
@@ -45,8 +45,8 @@ const ResultsView = ({ stepKey = '' }) => {
       <span className='text-blue-500'>{`${token?.symbol} `}</span>
       <span>to </span>
       <span
-        className='text-blue-500'>{`${direction === Direction.neon ? shortNeonKey : shortSolanaKey} `}</span>
-      <span>{`on ${direction === Direction.neon ? 'Neon' : 'Solana'}`}</span>
+        className='text-blue-500'>{`${direction === Direction.trezoaneon ? shortNeonKey : shortSolanaKey} `}</span>
+      <span>{`on ${direction === Direction.trezoaneon ? 'Trezoaneon' : 'Trezoa'}`}</span>
     </div>;
   };
   if (stepKey === 'source') return renderTransferInfo();
@@ -66,7 +66,7 @@ export const SplConverter = () => {
           <div className='text-lg mb-2'>Airdrop ahead!</div>
           <div className='text-sm text-gray-600 leading-relaxed'>
             When you complete your first Neonpass transaction we will refund half of a price spent
-            to account creation in NEON tokens
+            to account creation in TREZOANEON tokens
           </div>
         </div>
       ) : null}

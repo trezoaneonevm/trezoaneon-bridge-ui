@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo } from 'react';
-import { clusterApiUrl, Connection } from '@solana/web3.js';
+import { clusterApiUrl, Connection } from '@trezoa/web3.js';
 import { useLocalStorageState } from '@/utils';
 
 const DEFAULT = clusterApiUrl(process.env.REACT_APP_NETWORK || ('mainnet-beta' as any));

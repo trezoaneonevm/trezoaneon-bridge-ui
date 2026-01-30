@@ -21,7 +21,7 @@ module.exports = {
           'TokenList version: <%= tokenListVersion %>'
         ].join('\n'),
         data: {
-          neonPortalVersion: packageJson.dependencies['neon-portal'],
+          neonPortalVersion: packageJson.dependencies['trezoaneon-portal'],
           tokenListVersion: process.env.REACT_APP_TOKEN_LIST
         }
       }),

@@ -19,10 +19,10 @@ export function Confirm() {
   const handleConfirmTransfer = () => {
     setLoading(true);
     switch (direction) {
-      case Direction.neon:
+      case Direction.trezoaneon:
         deposit(amount, token).then(() => setLoading(false));
         break;
-      case Direction.solana:
+      case Direction.trezoa:
         withdraw(amount, token).then(() => setLoading(false));
         break;
     }
@@ -49,14 +49,14 @@ export function Confirm() {
       <div className='flex justify-between mb-8'>
         <div
           className='w-5/12 p-6 flex items-center justify-center bg-pinky-white border border-transparent dark:bg-dark-600 dark:border-op15-white'>
-          {direction === Direction.neon ? 'Solana' : 'Neon'}
+          {direction === Direction.trezoaneon ? 'Trezoa' : 'Trezoaneon'}
         </div>
         <div className='w-1/6 flex items-center justify-center'>
           <ArrowIcon />
         </div>
         <div
           className='w-5/12 p-6 flex items-center justify-center bg-pinky-white border border-transparent dark:bg-dark-600 dark:border-op15-white'>
-          {direction === Direction.neon ? 'Neon' : 'Solana'}
+          {direction === Direction.trezoaneon ? 'Trezoaneon' : 'Trezoa'}
         </div>
       </div>
       <TransferInfo className='mb-8' />

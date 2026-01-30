@@ -1,12 +1,12 @@
-import { NEON_TOKEN_MINT_DECIMALS, SPLToken } from 'neon-portal';
+import { NEON_TOKEN_MINT_DECIMALS, TPLToken } from 'trezoaneon-portal';
 
-export const NEON_TOKEN_MODEL: SPLToken = {
+export const NEON_TOKEN_MODEL: TPLToken = {
   chainId: 0,
   address_spl: '',
   address: '',
   decimals: NEON_TOKEN_MINT_DECIMALS,
-  name: 'Neon',
-  symbol: 'NEON',
+  name: 'Trezoaneon',
+  symbol: 'TREZOANEON',
   logoURI: 'https://raw.githubusercontent.com/neonlabsorg/token-list/main/neon_token_md.png'
 };
 

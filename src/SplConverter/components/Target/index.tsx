@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useWallet } from '@solana/wallet-adapter-react';
+import { useWallet } from '@trezoa/wallet-adapter-react';
 import { useWeb3React } from '@web3-react/core';
 
 import Button from '@/common/Button';
@@ -24,14 +24,14 @@ export const Target = () => {
 
   const isDisabled = useMemo(() => {
     return !active || !account || !publicKey || depositFee > solBalance ||
-      direction == Direction.solana && withdrawFee > neonBalance;
+      direction == Direction.trezoa && withdrawFee > neonBalance;
   }, [direction, active, depositFee, solBalance, publicKey, account, neonBalance, withdrawFee]);
 
   return <div className='w-full flex flex-col'>
     <SourceCard direction={direction} prefix='To' className='mb-6' />
-    {direction === Direction.solana ?
+    {direction === Direction.trezoa ?
       <WalletModalProvider><WalletMultiButton children={null} /></WalletModalProvider>
-      : direction === Direction.neon ? <Web3Status className='mb-6 self-center' /> : null}
+      : direction === Direction.trezoaneon ? <Web3Status className='mb-6 self-center' /> : null}
     {active ? <TransferInfo /> : null}
     <Button disabled={isDisabled} onClick={() => finishStep('target')}>Next</Button>
   </div>;

@@ -1,10 +1,10 @@
-import { useWallet } from '@solana/wallet-adapter-react';
+import { useWallet } from '@trezoa/wallet-adapter-react';
 import { useWeb3React } from '@web3-react/core';
 import { useConnection } from '@/contexts/connection';
 import { useStatesContext } from '@/contexts/states';
 import useTransactionHistory from '@/SplConverter/hooks/useTransactionHistory';
 import { useTokensContext } from '@/contexts/tokens';
-import { useNeonTransfer } from '@/SplConverter/hooks/transfering/neon-transfer';
+import { useNeonTransfer } from '@/SplConverter/hooks/transfering/trezoaneon-transfer';
 
 export function useTransferring() {
   const connection = useConnection();

@@ -1,4 +1,4 @@
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@trezoa/web3.js';
 import { TransactionConfig } from 'web3-core';
 import Web3 from 'web3';
 import {
@@ -7,12 +7,12 @@ import {
   MintPortal,
   NeonPortal,
   NeonProxyRpcApi,
-  SPLToken
-} from 'neon-portal';
+  TPLToken
+} from 'trezoaneon-portal';
 import { useProxyInfo } from './proxy-status';
 
 const urls = process.env.REACT_APP_URLS ? JSON.parse(process.env.REACT_APP_URLS) : {
-  solanaRpcApi: 'https://api.devnet.solana.com',
+  solanaRpcApi: 'https://api.devnet.trezoa.com',
   neonProxyRpcApi: 'https://devnet.neonevm.org'
 };
 
@@ -39,17 +39,17 @@ export function useNeonTransfer(events: InstructionEvents, connection: Connectio
     return proxyStatus.NEON_TOKEN_MINT === addr ? neonPortal : mintPortal;
   };
 
-  const getEthereumTransactionParams = (amount: number, splToken: SPLToken): TransactionConfig => {
+  const getEthereumTransactionParams = (amount: number, splToken: TPLToken): TransactionConfig => {
     const portal = portalInstance(splToken.address_spl);
     return portal.ethereumTransaction.call(portal, amount, splToken);
   };
 
-  const deposit = (amount: number, splToken: SPLToken): Promise<any> => {
+  const deposit = (amount: number, splToken: TPLToken): Promise<any> => {
     const portal = portalInstance(splToken.address_spl);
     return portal.createNeonTransfer.call(portal, amount, splToken, events);
   };
 
-  const withdraw = (amount: number, splToken: SPLToken): Promise<any> => {
+  const withdraw = (amount: number, splToken: TPLToken): Promise<any> => {
     const portal = portalInstance(splToken.address_spl);
     return portal.createSolanaTransfer.call(portal, amount, splToken, events);
   };

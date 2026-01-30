@@ -76,7 +76,7 @@ export function Transferring() {
             rel='noopener noreferrer'
             className='text-blue-500'
           >
-            View on Solana Explorer
+            View on Trezoa Explorer
           </a>
         ) : null}
       </div>

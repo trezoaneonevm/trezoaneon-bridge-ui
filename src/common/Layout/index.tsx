@@ -16,12 +16,12 @@ const MobileErrorOverlay = () => {
           <br /> at mobile phones.
         </div>
         <div className='text-center text-gray-500'>
-          But you can still explore the possibilities of Neon ecosystem at neon-labs.org
+          But you can still explore the possibilities of Trezoaneon ecosystem at trezoaneon-labs.org
         </div>
       </div>
       <div className='mt-10'>
-        <a rel='noopener noreferrer' target='_blank' href='https://neon-labs.org'>
-          <Button>Visit Neon-labs</Button>
+        <a rel='noopener noreferrer' target='_blank' href='https://trezoaneon-labs.org'>
+          <Button>Visit Trezoaneon-labs</Button>
         </a>
       </div>
     </div>

@@ -1,6 +1,6 @@
 {
-  "short_name": "Neon Pass",
-  "name": "UI for transfering tokens from Solana to Neon",
+  "short_name": "Trezoaneon Pass",
+  "name": "UI for transfering tokens from Trezoa to Trezoaneon",
   "icons": [
     {
       "src": "favicons/favicon-32x32.png",

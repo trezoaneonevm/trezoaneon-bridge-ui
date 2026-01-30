@@ -1,5 +1,5 @@
 {
-  "name": "neon-bridge-ui",
+  "name": "trezoaneon-bridge-ui",
   "version": "0.2.0",
   "private": true,
   "engines": {
@@ -17,16 +17,16 @@
     "test-audit": "yarn audit --groups dependencies --level high"
   },
   "dependencies": {
-    "@solana/spl-token": "^0.3.6",
-    "@solana/wallet-adapter-base": "^0.9.19",
-    "@solana/wallet-adapter-react": "^0.15.25",
-    "@solana/wallet-adapter-wallets": "^0.19.6",
-    "@solana/web3.js": "^1.66.1'",
+    "@trezoa/tpl-token": "^0.3.6",
+    "@trezoa/wallet-adapter-base": "^0.9.19",
+    "@trezoa/wallet-adapter-react": "^0.15.25",
+    "@trezoa/wallet-adapter-wallets": "^0.19.6",
+    "@trezoa/web3.js": "^1.66.1'",
     "@web3-react/core": "6.1.9",
     "@web3-react/injected-connector": "6.0.7",
     "big.js": "^6.2.1",
     "classnames": "2.3.2",
-    "neon-portal": "1.7.0",
+    "trezoaneon-portal": "1.7.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-modal": "3.16.1",
@@ -73,7 +73,7 @@
   "resolutions": {
     "**/node-fetch": "^2.6.7",
     "**/bn.js": "^5.2.0",
-    "@solana/wallet-adapter-wallets/**/follow-redirects": "^1.14.7"
+    "@trezoa/wallet-adapter-wallets/**/follow-redirects": "^1.14.7"
   },
   "browserslist": {
     "production": [
