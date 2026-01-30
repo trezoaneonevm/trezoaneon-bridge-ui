@@ -1,6 +1,6 @@
 # Trezoaneon Pass
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app) and [Tailwind CSS](https://tailwindcss.com).
+This trezoa was bootstrapped with [Create React App](https://github.com/facebook/create-react-app) and [Tailwind CSS](https://tailwindcss.com).
 
 - [Node.js LTS](https://nodejs.org)
 - [Yarn](https://yarnpkg.com)
